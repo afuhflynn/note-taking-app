@@ -199,11 +199,13 @@ export function SimpleEditor({
   contentClass,
   showThemeToggle = true,
   content,
+  disabled,
 }: {
   className?: string;
   contentClass?: string;
   showThemeToggle?: boolean;
   content: any;
+  disabled?: boolean;
 }) {
   const isMobile = useIsBreakpoint();
   const { height } = useWindowSize();
@@ -270,6 +272,7 @@ export function SimpleEditor({
         autocomplete: "on",
         autocorrect: "off",
         autocapitalize: "on",
+
         "aria-label": "Main content area, start typing to enter text.",
         class: "simple-editor",
       },
@@ -394,6 +397,7 @@ export function SimpleEditor({
                 }
               : {}),
           }}
+          aria-disabled={disabled}
         >
           {mobileView === "main" ? (
             <MainToolbarContent
@@ -414,6 +418,7 @@ export function SimpleEditor({
           editor={editor}
           role="presentation"
           className={cn("simple-editor-content", contentClass)}
+          readOnly={disabled}
         />
 
         {/* AI Suggestion Widget */}

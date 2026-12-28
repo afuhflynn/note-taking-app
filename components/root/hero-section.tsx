@@ -121,21 +121,6 @@ export const HeroSection = () => {
               {/* Subtle overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/10 via-transparent to-transparent" />
             </div>
-
-            {/* Floating badge */}
-            <motion.div
-              className="absolute -bottom-4 -left-4 bg-white dark:bg-neutral-900 rounded-xl shadow-lg px-4 py-3 border border-neutral-200 dark:border-neutral-800"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1, duration: 0.5 }}
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="h-2 w-2 rounded-full bg-green-500" />
-                <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
-                  Real-time sync active
-                </p>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </div>

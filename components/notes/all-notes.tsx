@@ -53,9 +53,9 @@ export const AllNotes = () => {
   return (
     <Suspense fallback={null}>
       <div
-        className={`${isMobile ? "w-full" : "w-[290px]"} h-full border-left padding !pt-12 flex flex-col items-center gap-[16px]`}
+        className={`${isMobile ? "w-full" : "w-[290px]"} h-full border-left padding !pt-8 flex flex-col items-center gap-[16px]`}
       >
-        <div className="flex flex-col w-full border border-b-muted border-x-0 border-t-0 pb-2">
+        <div className="flex flex-col w-full pb-4">
           <Button
             className={`flex items-center justify-center w-[242px] h-[41px] rounded-[12px] px-[16px] py-[12px] gap-[8px]`}
             size={"lg"}

@@ -1,18 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 import { Button } from "@/components/ui/button";
 import { Loader2, ArrowLeft, Lock } from "lucide-react";
 import { toast } from "sonner";
 
-export default function SharedNotePage({
-  params,
-}: {
-  params: { token: string };
-}) {
-  const { token } = params;
+export default function SharedNotePage() {
+  const { token } = useParams();
   const router = useRouter();
   const [sharedNote, setSharedNote] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -127,11 +123,7 @@ export default function SharedNotePage({
         )}
 
         {editable && (
-          <Button
-            onClick={handleSave}
-            disabled={isSaving}
-            className="gap-2"
-          >
+          <Button onClick={handleSave} disabled={isSaving} className="gap-2">
             {isSaving ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -160,6 +152,7 @@ export default function SharedNotePage({
               showThemeToggle={false}
               className="editor-wrapper"
               contentClass="editor-content"
+              disabled
             />
           </div>
         )}
@@ -168,7 +161,10 @@ export default function SharedNotePage({
       {/* Footer with metadata */}
       <div className="border-t bg-muted/30 px-4 py-2 text-xs text-muted-foreground flex justify-between">
         <span>Shared by {sharedNote.note.user.name}</span>
-        <span>Last updated: {new Date(sharedNote.note.updatedAt).toLocaleDateString()}</span>
+        <span>
+          Last updated:{" "}
+          {new Date(sharedNote.note.updatedAt).toLocaleDateString()}
+        </span>
       </div>
     </div>
   );

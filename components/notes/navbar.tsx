@@ -35,7 +35,7 @@ export const NavBar = () => {
   return (
     <Suspense fallback={null}>
       <nav className="h-full w-[272px] flex flex-col border-left md:py-4 md:pr-4 pr-2 py-2 gap-6">
-        <div className="border border-b-muted border-x-0 border-t-0 pb-4">
+        <div className="pb-6 max-h-[50px]">
           <NotesLogo className="dark:fill-white" />
         </div>
         <div className="flex flex-col items-start gap-4 h-auto w-full overflow-auto scroll-view">
@@ -59,7 +59,7 @@ export const NavBar = () => {
                       // @ts-ignore
                       tag: null,
                     },
-                    params
+                    params,
                   )}
                   prefetch
                   className="flex items-center justify-between"
@@ -149,7 +149,7 @@ export const NavBar = () => {
                           | SingleParserBuilder<string>
                           | undefined,
                       },
-                      params
+                      params,
                     )}
                     className="flex items-center justify-between"
                     prefetch
