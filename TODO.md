@@ -60,12 +60,12 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 
 ## Phase 4 — UI & Feature Completion
 
-- [ ] Build `app/settings/page.tsx` — theme, font, profile, password, email, delete account
-- [ ] Wire share dialog create/copy/delete to real API; add share button to note header/action bar
-- [ ] Verify `app/share/[token]/page.tsx` VIEW/EDIT editor wiring works
-- [ ] Add unsaved-changes warning (`beforeunload`) on navigation
-- [ ] Add markdown import/export
-- [ ] Fix `components/notes/all-notes.tsx` — double-navigation risk (`Link` + `router.push`)
+- [x] Build `app/settings/page.tsx` — theme, font, profile, password, email, delete account
+- [x] Wire share dialog create/copy/delete to real API; add share button to note header/action bar
+- [x] Verify `app/share/[token]/page.tsx` VIEW/EDIT editor wiring works
+- [x] Add unsaved-changes warning (`beforeunload`) on navigation
+- [x] Add markdown import/export
+- [x] Fix `components/notes/all-notes.tsx` — double-navigation risk (`Link` + `router.push`)
 
 ---
 
@@ -89,10 +89,10 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 | Phase 1 — Critical Stabilization | ✅ Complete | 18/18 |
 | Phase 2 — OpenRouter AI Migration | ✅ Complete | 5/5 |
 | Phase 3 — Image Storage (Uploadthing) | ✅ Complete | 9/9 |
-| Phase 4 — UI & Feature Completion | ⬜ Not started | 0/6 |
+| Phase 4 — UI & Feature Completion | ✅ Complete | 6/6 |
 | Phase 5 — Security, Testing, Deploy | ⬜ Not started | 0/8 |
 
-**Total: 32/46 items complete**
+**Total: 38/46 items complete**
 
 *Phase 1 — All code changes complete. 1 remaining item is external: rotate the Gmail password (→ Resend API key), GitHub secret, MinIO keys, Google AI key, and BETTER_AUTH_SECRET that were previously plaintext in `.env`.*
 
@@ -105,3 +105,5 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 - Mark items complete by changing `[ ]` to `[x]`
 - Update the Progress Tracking table as you finish phases
 - Refer to `BUILD_PLAN.md` for detailed implementation context per file
+
+*Phase 4 — Settings page, share wiring verification, unsaved-changes warning, markdown import/export, and all-notes double-navigation fix completed.*

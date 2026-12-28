@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useAppStore } from "@/store/app.store";
 import { Suspense } from "react";
 import { useNotes } from "@/hooks";
@@ -9,19 +9,17 @@ import { buildUrl, searchParamsSchema } from "../nuqs";
 import { SingleParserBuilder, useQueryStates } from "nuqs";
 import { parseDate, getHighlightSnippet } from "@/utils";
 import { highlightMatches } from "@/utils/highlight-utils";
-import { CurrentNote } from "@/types/TYPES";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 
 export const AllNotes = () => {
   const isMobile = useIsMobile();
-  const { setCurrentNote, newNote, setNewNote } = useAppStore();
+  const { newNote, setNewNote } = useAppStore();
   const pathName = usePathname();
   const [params, setParams] = useQueryStates(searchParamsSchema);
-  const router = useRouter();
 
   const { filter, id: currentNoteId, query, tag } = params;
-  const { notes, isPending, error, refetch, isRefetching } = useNotes({
+  const { notes } = useNotes({
     filter,
     query,
     tag,
@@ -37,18 +35,11 @@ export const AllNotes = () => {
       filter: null,
       query: null,
     });
-    router.prefetch("/notes");
   };
   // Keyboard shortcuts
   useKeyboardShortcuts({
     onNewNote: handleCreateClick,
   });
-
-  const handleNoteClick = ({ currentNote }: { currentNote: CurrentNote }) => {
-    setNewNote(null);
-    setCurrentNote(currentNote);
-    router.prefetch("/notes");
-  };
 
   return (
     <Suspense fallback={null}>
@@ -91,7 +82,6 @@ export const AllNotes = () => {
             {notes.map((item) => (
               <Link
                 key={item.id}
-                onClick={() => handleNoteClick({ currentNote: item })}
                 prefetch
                 href={buildUrl(
                   pathName,

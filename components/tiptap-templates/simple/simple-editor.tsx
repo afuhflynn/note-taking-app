@@ -66,6 +66,7 @@ import { useCursorVisibility } from "@/hooks/use-cursor-visibility";
 
 // --- Lib ---
 import { cn, handleImageUpload, MAX_FILE_SIZE } from "@/lib/tiptap-utils";
+import { toast } from "sonner";
 
 // --- Styles ---
 import "@/components/tiptap-templates/simple/simple-editor.scss";
@@ -76,6 +77,8 @@ import { useAutoSave } from "@/hooks/use-auto-save";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { useAICompletion } from "@/hooks/use-ai-completion";
 import { AISuggestionWidget } from "@/components/editor/ai-suggestion-widget";
+import { Download, ClipboardImport } from "lucide-react";
+import TurndownService from "turndown";
 
 
 const MainToolbarContent = ({
@@ -83,11 +86,15 @@ const MainToolbarContent = ({
   onLinkClick,
   isMobile,
   showThemeToggle,
+  onExportMarkdown,
+  onImportMarkdown,
 }: {
   onHighlighterClick: () => void;
   onLinkClick: () => void;
   isMobile: boolean;
   showThemeToggle: boolean;
+  onExportMarkdown: () => void;
+  onImportMarkdown: () => void;
 }) => {
   const { newNote, currentNote } = useAppStore();
   return (
@@ -151,6 +158,27 @@ const MainToolbarContent = ({
         </ToolbarGroup>
       )}
 
+      <ToolbarSeparator />
+
+      <ToolbarGroup>
+        <Button
+          data-style="ghost"
+          onClick={onExportMarkdown}
+          className="tiptap-button-icon"
+          title="Export to Markdown"
+        >
+          <Download className="h-4 w-4" />
+        </Button>
+        <Button
+          data-style="ghost"
+          onClick={onImportMarkdown}
+          className="tiptap-button-icon"
+          title="Import from Markdown"
+        >
+          <ClipboardImport className="h-4 w-4" />
+        </Button>
+      </ToolbarGroup>
+
       <Spacer />
 
       {isMobile && <ToolbarSeparator />}
@@ -203,7 +231,7 @@ export function SimpleEditor({
   className?: string;
   contentClass?: string;
   showThemeToggle?: boolean;
-  content: any;
+  content: unknown;
   disabled?: boolean;
 }) {
   const isMobile = useIsBreakpoint();
@@ -256,7 +284,7 @@ export function SimpleEditor({
   const handleTriggerAI = async () => {
     if (!editor) return;
 
-    const { from, to } = editor.state.selection;
+    const { from } = editor.state.selection;
     const text = editor.state.doc.textBetween(0, from);
 
     setShowAiWidget(true);
@@ -328,9 +356,57 @@ export function SimpleEditor({
     },
   });
 
-  // editor?.once("mount", ()=>{
-  //   editor;
-  // })
+  // ==================== MARKDOWN IMPORT/EXPORT ====================
+
+  const handleExportMarkdown = () => {
+    if (!editor) return;
+    const html = editor.getHTML();
+    const turndownService = new TurndownService({
+      headingStyle: "atx",
+      hr: "---",
+      bulletListMarker: "-",
+      codeBlockStyle: "fenced",
+    });
+    const markdown = turndownService.turndown(html);
+    const blob = new Blob([markdown], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    const noteTitle = (currentNote?.title || newNote?.title || "note").replace(
+      /[^a-z0-9]/gi,
+      "_",
+    );
+    a.download = `${noteTitle}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast.success("Exported to Markdown");
+  };
+
+  const handleImportMarkdown = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".md,.markdown,text/markdown";
+    input.onchange = async (e: Event) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      if (!editor) return;
+      // Convert markdown to simple Tiptap JSON (paragraphs)
+      const paragraphs = text.split(/\n\n+/).filter((p) => p.trim());
+      const doc = {
+        type: "doc",
+        content: paragraphs.map((p) => ({
+          type: "paragraph",
+          content: [{ type: "text", text: p }],
+        })),
+      };
+      editor.commands.setContent(doc);
+      toast.success("Imported from Markdown");
+    };
+    input.click();
+  };
 
   const rect = useCursorVisibility({
     editor,
@@ -371,6 +447,8 @@ export function SimpleEditor({
               onLinkClick={() => setMobileView("link")}
               isMobile={isMobile}
               showThemeToggle={showThemeToggle}
+              onExportMarkdown={handleExportMarkdown}
+              onImportMarkdown={handleImportMarkdown}
             />
           ) : (
             <MobileToolbarContent
