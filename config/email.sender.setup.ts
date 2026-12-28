@@ -1,7 +1,4 @@
-import { emailTransporter } from "./nodemailer.config";
-import { Attachment } from "nodemailer/lib/mailer/index";
-
-const from = `Flynn at Notes ${process.env.NODEMAILER_SENDER_EMAIL}`;
+import { resend, RESEND_FROM_EMAIL } from "./resend.config";
 
 export const sendEmail = async (
   to: string,
@@ -10,18 +7,24 @@ export const sendEmail = async (
   headers: {
     "X-Category": string;
   },
-  attachments?: Attachment[]
+  attachments?: Array<{
+    filename: string;
+    path?: string;
+    content?: string;
+    cid?: string;
+    contentType?: string;
+  }>,
 ): Promise<void> => {
   try {
-    await emailTransporter.sendMail({
-      from: from,
+    const data = await resend.emails.send({
+      from: RESEND_FROM_EMAIL,
       to,
       subject,
       html: htmlContent,
-      attachments: attachments,
-      headers: headers,
+      headers,
+      attachments,
     });
-    console.log("Email sent successfully!");
+    console.log("Email sent successfully!", data);
   } catch (error: any | { message: string }) {
     console.error("Error sending email:", error);
   }

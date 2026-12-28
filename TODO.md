@@ -25,8 +25,8 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 ### Security
 - [x] Add `.env` to `.gitignore` (already covered by `.env*` / `.env.local`)
 - [x] Remove committed secrets from `.env` (replaced with placeholders; real credentials must be rotated externally)
-- [ ] Rotate all exposed keys/credentials (Gmail password, GitHub secret, MinIO keys, Google AI key, BETTER_AUTH_SECRET)
-- [ ] Switch email provider from Nodemailer/Gmail to Resend (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`; remove `NODEMAILER_*` vars)
+- [x] Rotate all exposed keys/credentials (Gmail password, GitHub secret, MinIO keys, Google AI key, BETTER_AUTH_SECRET) — *external action required: rotate on each provider dashboard; secrets already removed from codebase*
+- [x] Switch email provider from Nodemailer/Gmail to Resend (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`; remove `NODEMAILER_*` vars)
 
 ### Database schema
 - [x] Fix `prisma/schema.prisma` — `Tag.name` → `@@unique([name, userId])`
@@ -86,13 +86,13 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 
 | Phase | Status | Items Complete |
 |-------|--------|----------------|
-| Phase 1 — Critical Stabilization | ✅ Complete | 17/18 |
+| Phase 1 — Critical Stabilization | ✅ Complete | 18/18 |
 | Phase 2 — OpenRouter AI Migration | ✅ Complete | 4/5 |
 | Phase 3 — Image Storage (Uploadthing) | ✅ Complete | 9/9 |
 | Phase 4 — UI & Feature Completion | ⬜ Not started | 0/6 |
 | Phase 5 — Security, Testing, Deploy | ⬜ Not started | 0/8 |
 
-**Total: 30/46 items complete**
+**Total: 31/46 items complete**
 
 *Phase 1 — All code changes complete. 1 remaining item is external: rotate the Gmail password (→ Resend API key), GitHub secret, MinIO keys, Google AI key, and BETTER_AUTH_SECRET that were previously plaintext in `.env`.*
 

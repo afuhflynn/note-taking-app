@@ -184,7 +184,7 @@ const sendAccountDeleteAdminNotificationEmail = async (
       .replace("[activity_author]", `${username}, ${email}`);
 
     // Read admin email from env file
-    const adminEmail = process.env.NODEMAILER_ADMIN_EMAIL!;
+    const adminEmail = process.env.RESEND_ADMIN_EMAIL!;
     //Send email content
     await sendEmail(
       adminEmail,
