@@ -1,4 +1,3 @@
-import { API_BASE } from "@/constants";
 import type { Node as TiptapNode } from "@tiptap/pm/model";
 import type { Transaction } from "@tiptap/pm/state";
 import {
@@ -9,7 +8,8 @@ import {
 } from "@tiptap/pm/state";
 import type { Editor, NodeWithPos } from "@tiptap/react";
 
-export const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+import { genUploader } from "uploadthing/client";
+import type { OurFileRouter } from "@/app/api/uploadthing/core";
 
 export const MAC_SYMBOLS: Record<string, string> = {
   mod: "⌘",
@@ -351,6 +351,10 @@ export function selectionWithinConvertibleTypes(
   return false;
 }
 
+export const MAX_FILE_SIZE = 4 * 1024 * 1024; // 4MB (Uploadthing route limit)
+
+const upload = genUploader<OurFileRouter>();
+
 /**
  * Handles image upload with progress tracking and abort capability
  * @param file The file to upload
@@ -374,30 +378,15 @@ export const handleImageUpload = async (
     );
   }
 
-  const form = new FormData();
-  form.append("file", file);
-
-  console.log({ file });
-
-  // try upload file
-  const response = await fetch(`${API_BASE}/upload`, {
-    method: "POST",
-    body: form,
+  const [uploadedFile] = await upload.uploadFiles("imageUploader", {
+    files: [file],
+    signal: abortSignal,
+    onUploadProgress: (opts) => {
+      onProgress?.({ progress: opts.progress });
+    },
   });
 
-  const data = await response.json();
-
-  // For demo/testing: Simulate upload progress. In production, replace the following code
-  // with your own upload implementation.
-  for (let progress = 0; progress <= 100; progress += 10) {
-    if (abortSignal?.aborted) {
-      throw new Error("Upload cancelled");
-    }
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    onProgress?.({ progress });
-  }
-
-  return `${API_BASE}/files/${data.key}`;
+  return uploadedFile.ufsUrl;
 };
 
 type ProtocolOptions = {

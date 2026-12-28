@@ -1,25 +1,13 @@
-import { s3 } from "@/utils/minio-client";
-import { HeadBucketCommand, CreateBucketCommand } from "@aws-sdk/client-s3";
+/**
+ * @deprecated MinIO has been replaced by Uploadthing.
+ * This file is kept temporarily for backward compatibility but will be removed.
+ * Use the Uploadthing client (uploadthing/client) and server SDK (uploadthing/server) instead.
+ */
 
-export async function ensureBucket(bucketName: string) {
-  try {
-    await s3.send(
-      new HeadBucketCommand({
-        Bucket: bucketName,
-      })
-    );
-    return true;
-  } catch (error) {
-    if ((error as any).$metadata?.httpStatusCode === 404) {
-      // Bucket missing create it
-      await s3.send(
-        new CreateBucketCommand({
-          Bucket: bucketName,
-        })
-      );
-      return true;
-    } else {
-      throw error; // reall error
-    }
-  }
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function ensureBucket(_bucketName: string): Promise<boolean> {
+  console.warn(
+    "[DEPRECATED] ensureBucket is no longer used — MinIO has been replaced by Uploadthing.",
+  );
+  return false;
 }

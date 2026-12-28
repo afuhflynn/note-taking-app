@@ -76,8 +76,7 @@ import { useAutoSave } from "@/hooks/use-auto-save";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { useAICompletion } from "@/hooks/use-ai-completion";
 import { AISuggestionWidget } from "@/components/editor/ai-suggestion-widget";
-import { api } from "@/lib/api-client";
-import { toast } from "sonner";
+
 
 const MainToolbarContent = ({
   onHighlighterClick,
@@ -307,47 +306,14 @@ export function SimpleEditor({
     onUpdate(props) {
       // generateCompletion(props.editor.$doc.textContent);
       if (props && props.editor?.isFocused) {
-        const handleDeleteRemovedFiles = async () => {
-          const imagesAfter = props.editor?.$doc?.content.content.filter(
-            (item) => item.type.name === "image",
-          );
-          const imagesBefore = props.transaction.before.content.content.filter(
-            (item) => item.type.name === "image",
-          );
-
-          for (const image of imagesBefore) {
-            // check if image existed previously
-            const stillPresent = imagesAfter.find(
-              (img) => img.attrs?.src === image.attrs?.src,
-            );
-
-            if (!stillPresent) {
-              // exit for invalid files
-              if (!(image.attrs?.src as string).startsWith("/api/files/")) {
-                return;
-              }
-              try {
-                // @highlight: Send request to delete the image (from object storage)
-                await api.images.deleteImage(
-                  (image.attrs?.src as string).replace("/api/files/", ""),
-                );
-              } catch (error: Error | any) {
-                if (error?.response?.data) {
-                  toast.error(
-                    error.response.data.error ??
-                      "Error deleting image from remote storage",
-                  );
-                }
-              }
-            }
-          }
-        };
-
-        handleDeleteRemovedFiles();
-
-        if (props.editor?.$doc.size !== currentNote?.size!) {
+        // Compare actual content (not just doc size) so same-length edits
+        // are correctly marked as unsaved.
+        const currentContent = props.editor?.$doc.content.toJSON();
+        const previousContent = currentNote?.content;
+        if (JSON.stringify(currentContent) !== JSON.stringify(previousContent)) {
           setContentUpdated(true);
         }
+
         if (newNote) {
           setNewNote({
             ...newNote,

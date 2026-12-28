@@ -132,12 +132,24 @@ export async function PUT(
 
     // Create note with tags in a transaction
     const updatedNote = await prisma.$transaction(async (tx) => {
+      // Verify ownership: the note must belong to the current user
+      const existingNote = await tx.note.findUnique({
+        where: { id },
+        select: { id: true, userId: true, tags: { select: { tagId: true } } },
+      });
+
+      if (!existingNote || existingNote.userId !== session.user.id) {
+        return null;
+      }
+
       // Find or create tags
       const tagConnections = await Promise.all(
         tagsArray.map(async (tagName) => {
           // Use upsert to find existing tag or create new one
           const tag = await tx.tag.upsert({
-            where: { name: tagName },
+            where: {
+              name_userId: { name: tagName, userId: session.user.id },
+            },
             update: {}, // If tag exists, don't update anything
             create: { name: tagName, userId: session.user.id },
           });
@@ -145,13 +157,8 @@ export async function PUT(
         }),
       );
 
-      // get all tags to disconnect the usr from and then reconnect to the newly created or connected tags from above.
-      const allTags = await tx.tag.findMany();
-
-      if (!allTags) {
-        return undefined;
-      }
-      const tagDisconnections = allTags?.map((tag) => ({
+      // Only disconnect this note's own tags (not every tag globally)
+      const tagDisconnections = existingNote.tags.map((tag) => ({
         tagId: tag.tagId,
       }));
 
@@ -170,8 +177,8 @@ export async function PUT(
           userId: session.user.id,
           size: size || 0,
           tags: {
-            disconnect: tagDisconnections, //First disconnect from all tags
-            connect: tagConnections, //  Connect to existing or newly created tags
+            disconnect: tagDisconnections,
+            connect: tagConnections,
           },
         },
         select: {
@@ -190,6 +197,16 @@ export async function PUT(
         },
       });
     });
+
+    if (!updatedNote) {
+      return NextResponse.json(
+        {
+          error: "No note found!",
+          success: false,
+        },
+        { status: 404 },
+      );
+    }
 
     // Create version snapshot
     await createNoteVersion({
@@ -294,6 +311,21 @@ export async function DELETE(
 
   try {
     const { id } = await params;
+
+    // Verify ownership before deleting
+    const note = await prisma.note.findUnique({
+      where: { id, userId: session.user.id },
+    });
+
+    if (!note) {
+      return NextResponse.json(
+        {
+          error: "No note found!",
+          success: false,
+        },
+        { status: 404 },
+      );
+    }
 
     const deltedNote = await prisma.note.delete({
       where: { id },

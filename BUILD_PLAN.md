@@ -87,7 +87,7 @@ A full-stack rich-text note-taking application deployed on Vercel.
 
 | # | Problem | Impact |
 |---|---------|--------|
-| 35 | **Committed secrets in `.env`** | Gmail password, GitHub secret, MinIO keys, Google AI key checked into git — **critical** |
+| 35 | **Committed secrets in `.env`** | Gmail password, GitHub secret, MinIO keys, Google AI key checked into git — **critical** (Gmail password to be replaced by Resend API key) |
 | 36 | `.env` points to `localhost` | Won't work in production |
 | 37 | No rate limiting | All API routes open to abuse |
 | 38 | Image routes lack ownership verification | Path-traversal risk on `fileName` |
@@ -146,7 +146,7 @@ Fix bugs that break the editor, data integrity, and security before adding anyth
 | `components/tiptap-templates/simple/simple-editor.tsx` | Add null-safety to `onUpdate` (`transaction.before` check). Move image deletion out of every-keystroke `onUpdate` into explicit user action. Fix `contentUpdated` to compare actual content, not just `size`. |
 | `components/dialogs/share-note-dialog.tsx` | Fix fetch endpoint (currently `/api/share` which does not exist). Wire to real share API. |
 | `components/dialogs/restore-note-dialog.tsx` | Fix to use correct restore hook/logic (currently uses `useArchiveNote`). |
-| `.env` | Remove all committed secrets. Add `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `UPLOADTHING_*` vars. |
+| `.env` | Remove all committed secrets. Add `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `UPLOADTHING_*` vars. Replace `NODEMAILER_*` with `RESEND_API_KEY`, `RESEND_FROM_EMAIL`. |
 | `.gitignore` | Ensure `.env`, `.env.local`, `.env.production`, `.env.development` are ignored. |
 | `prisma/schema.prisma` | Fix `Tag.name` → `@@unique([name, userId])`. Fix `Note.parentNoteId` (remove `@unique` for tree structure). |
 
@@ -156,6 +156,7 @@ Fix bugs that break the editor, data integrity, and security before adding anyth
 - Empty notes list returns `[]` not 404
 - Image delete response is trustworthy
 - Secrets removed from git history (or at least `.gitignore`d going forward)
+- Email provider switched from Nodemailer/Gmail to Resend (`RESEND_API_KEY`, `RESEND_FROM_EMAIL`; `NODEMAILER_*` removed)
 
 ---
 
@@ -455,7 +456,7 @@ model ImageAsset {
 | OpenRouter model deprecation | Model chain has 3 fallbacks; easy to swap model strings |
 | Data loss during image migration | Keep MinIO running during transition; migrate in batches with verification |
 | Schema migration breaks existing data | Test migrations locally with `prisma migrate dev` before production |
-| Committed secrets already in git history | Rotate all exposed keys (Gmail, GitHub, Google AI, MinIO, BETTER_AUTH_SECRET) |
+| Committed secrets already in git history | Rotate all exposed keys (Gmail password → Resend API key, GitHub, Google AI, MinIO, BETTER_AUTH_SECRET) |
 
 ---
 

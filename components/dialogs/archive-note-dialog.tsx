@@ -21,7 +21,7 @@ export const ArchiveNoteDialog = () => {
   const { currentNote } = useAppStore();
   const [open, onOpenChange] = useState(false);
   const [params, setParams] = useQueryStates(searchParamsSchema);
-  const { arhiveNote } = useArchiveNote({
+  const { archiveNote } = useArchiveNote({
     filter: params.filter,
     query: params.query,
     tag: params.tag,
@@ -98,7 +98,7 @@ export const ArchiveNoteDialog = () => {
           <Button
             className="px-[16px] py-[12px] gap-[8px] rounded-[8px] text-[14px] w-[110px] h-[41px]"
             onClick={() => {
-              arhiveNote(currentNote?.id!);
+              archiveNote(currentNote?.id!);
               onOpenChange(false);
               setParams({ ...params, id: null });
             }}

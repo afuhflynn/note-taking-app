@@ -342,7 +342,7 @@ export function useArchiveNote({ filter, query, tag }: UtilTypes) {
   });
 
   return {
-    arhiveNote: mutate,
+    archiveNote: mutate,
     isPending,
     error,
   };

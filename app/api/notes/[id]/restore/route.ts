@@ -69,14 +69,17 @@ export async function POST(
       });
     }
 
-    // Parse the content to restore
-    const contentToRestore = JSON.parse(versionToRestore.contentSnapshot);
+    // Parse the content snapshot wrapper ({ content, title, timestamp })
+    const snapshot = JSON.parse(versionToRestore.contentSnapshot);
+    const contentToRestore = snapshot?.content;
+    const titleToRestore = snapshot?.title;
 
-    // Update the note with restored content
+    // Update the note with restored content and title (not the wrapper object)
     const restoredNote = await prisma.note.update({
       where: { id },
       data: {
         content: contentToRestore,
+        title: titleToRestore,
         updatedAt: new Date(),
       },
       include: {

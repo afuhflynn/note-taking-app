@@ -23,7 +23,7 @@
     "test:watch": "jest --watch"
   },
   "dependencies": {
-    "@ai-sdk/google": "^2.0.31",
+    "@ai-sdk/openai": "^4.0.145",
     "@ai-sdk/react": "^2.0.92",
     "@aws-sdk/client-s3": "^3.932.0",
     "@floating-ui/react": "^0.27.16",
@@ -71,6 +71,7 @@
     "@tiptap/pm": "^3.10.7",
     "@tiptap/react": "^3.10.7",
     "@tiptap/starter-kit": "^3.10.7",
+    "@uploadthing/react": "^7.3.3",
     "@vercel/analytics": "^1.5.0",
     "ai": "^5.0.92",
     "axios": "^1.9.0",
@@ -105,6 +106,7 @@
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.2.0",
     "tailwindcss-animate": "^1.0.7",
+    "uploadthing": "^7.7.4",
     "uuid": "^11.1.0",
     "vaul": "^1.1.2",
     "vercel": "^48.9.0",

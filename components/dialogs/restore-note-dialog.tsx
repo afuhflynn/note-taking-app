@@ -9,7 +9,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
-import { useArchiveNote } from "@/hooks";
+import { api } from "@/lib/api-client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import Image from "next/image";
 import { useState } from "react";
 import { Separator } from "../ui/separator";
@@ -21,10 +23,20 @@ export const RestoreNoteDialog = () => {
   const { currentNote } = useAppStore();
   const [open, onOpenChange] = useState(false);
   const [params, setParams] = useQueryStates(searchParamsSchema);
-  const { arhiveNote } = useArchiveNote({
-    filter: params.filter,
-    query: params.query,
-    tag: params.tag,
+  const queryClient = useQueryClient();
+
+  // Restore (un-archive) the note — PATCH toggles archived, so on an archived
+  // note this sets archived: false.
+  const { mutate: restoreNote, isPending: isRestoring } = useMutation({
+    mutationFn: async (noteId: string) => await api.note.archive(noteId),
+    onSuccess: () => {
+      toast.success("Note restored successfully");
+      queryClient.invalidateQueries({ queryKey: ["user-notes"] });
+      queryClient.invalidateQueries({ queryKey: ["note"] });
+    },
+    onError: () => {
+      toast.error("Failed to restore note");
+    },
   });
 
   useKeyboardShortcuts({
@@ -97,8 +109,9 @@ export const RestoreNoteDialog = () => {
           </Button>
           <Button
             className="px-[16px] py-[12px] gap-[8px] rounded-[8px] text-[14px] w-[110px] h-[41px]"
+            disabled={isRestoring}
             onClick={() => {
-              arhiveNote(currentNote?.id!);
+              restoreNote(currentNote?.id!);
               onOpenChange(false);
               setParams({ ...params, id: null });
             }}

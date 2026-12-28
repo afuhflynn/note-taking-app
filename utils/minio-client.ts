@@ -1,11 +1,7 @@
-import { S3Client } from "@aws-sdk/client-s3";
+/**
+ * @deprecated MinIO has been replaced by Uploadthing.
+ * This file is kept temporarily for backward compatibility but will be removed.
+ * Use the Uploadthing client (uploadthing/client) and server SDK (uploadthing/server) instead.
+ */
 
-export const s3 = new S3Client({
-  region: "us-east-1", // Required but MinIO ignores it
-  endpoint: process.env.MINIO_ENDPOINT,
-  forcePathStyle: true, // IMPORTANT for MinIO
-  credentials: {
-    accessKeyId: process.env.MINIO_ACCESS_KEY!,
-    secretAccessKey: process.env.MINIO_SECRET_KEY!,
-  },
-});
+// This S3 client is no longer used. MinIO has been replaced by Uploadthing.

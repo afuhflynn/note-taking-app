@@ -98,17 +98,7 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    if (!notes || notes.length === 0) {
-      return NextResponse.json(
-        {
-          error: "No notes found!",
-          success: false,
-        },
-        { status: 404 },
-      );
-    }
-
-    return NextResponse.json(notes);
+    return NextResponse.json(notes ?? []);
   } catch (error) {
     console.error(error);
     return NextResponse.json(
@@ -186,7 +176,9 @@ export async function POST(request: NextRequest) {
         tagsArray.map(async (tagName) => {
           // Use upsert to find existing tag or create new one
           const tag = await tx.tag.upsert({
-            where: { name: tagName },
+            where: {
+              name_userId: { name: tagName, userId: session.user.id },
+            },
             update: {}, // If tag exists, don't update anything
             create: { name: tagName, userId: session.user.id },
           });

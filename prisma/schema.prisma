@@ -47,6 +47,7 @@ model User {
   noteCollaborators               NoteCollaborator[]
   drawingAssets                   DrawingAsset[]
   tags                            Tag[]
+  imageAssets                     ImageAsset[]
 
   @@unique([email])
   @@map("user")
@@ -112,13 +113,32 @@ model Tag {
   tagId     String   @id @default(cuid())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  name      String   @unique // Make name globally unique
+  name      String   // Unique per user (two users can both have tag "Work")
   createdAt DateTime @default(now())
 
   // Relations
   notes Note[]
 
-  @@index([name, userId]) // Index for tag lookups
+  @@unique([name, userId])
+  @@index([userId])
+}
+
+model ImageAsset {
+  id        String   @id @default(cuid())
+  url       String
+  key       String   @unique
+  noteId    String?
+  userId    String
+  mimeType  String
+  size      Int
+  uploadedAt DateTime @default(now())
+  deletedAt DateTime?
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  note   Note?   @relation(fields: [noteId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([noteId])
 }
 
 model Note {
@@ -130,7 +150,7 @@ model Note {
   searchableText String?  @db.Text // Plain text extracted from content for efficient searching
   size           Int?     @default(0)
   archived       Boolean  @default(false)
-  parentNoteId   String?  @unique
+  parentNoteId   String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
@@ -139,6 +159,7 @@ model Note {
   children      Note[]         @relation("NoteToChildren")
   noteHistory   NoteHistory[]
   tags          Tag[]
+  imageAssets   ImageAsset[]
   sharedNotes   SharedNote[]
   drawingAssets DrawingAsset[]
 
