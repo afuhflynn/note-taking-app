@@ -40,13 +40,13 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 - [x] Remove `@ai-sdk/google` (`pnpm remove @ai-sdk/google`)
 - [x] Rewrite `app/api/completion/route.ts` — OpenRouter via `@ai-sdk/openai` with error-adaptive model chain
 - [x] Add env vars: `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL=https://openrouter.ai/api/v1`, `NEXT_PUBLIC_BASE_URL`
-- [ ] Verify AI completion streams (Ctrl/Cmd + Space) with fallback models (needs OPENROUTER_API_KEY)
+- [ ] Verify AI completion streams (Ctrl/Cmd + Space) with fallback models — blocked: needs a real `OPENROUTER_API_KEY` to test against live models
 
 ---
 
 ## Phase 3 — Image Storage Migration (MinIO → Uploadthing)
 
-- [x] Install `@uploadthing/react` and `@uploadthing/next`
+- [x] Install `uploadthing` and `@uploadthing/react`
 - [x] Create `app/api/uploadthing/route.ts` — Uploadthing upload route returning direct CDN URL
 - [x] Add `ImageAsset` model to `prisma/schema.prisma` (url, key, noteId, userId, uploadedAt, deletedAt, size, mimeType)
 - [x] Replace MinIO GET/DELETE in `app/api/files/[fileName]/route.ts` with Uploadthing equivalent
@@ -76,7 +76,7 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 - [ ] Add CSP headers, CSRF protection
 - [ ] Replace in-memory `pubsub.ts` with scalable solution or remove dead code
 - [ ] Add tests (Jest + React Testing Library) for API routes and editor flows
-- [ ] Set production env vars in Vercel dashboard (`DATABASE_URL`, `OPENROUTER_API_KEY`, `UPLOADTHING_SECRET`, `UPLOADTHING_APP_ID`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_BASE_URL`)
+- [ ] Set production env vars in Vercel dashboard (`DATABASE_URL`, `OPENROUTER_API_KEY`, `UPLOADTHING_TOKEN`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_BASE_URL`)
 - [ ] Connect GitHub repo to Vercel and deploy
 - [ ] Run `pnpm lint`, `pnpm build`, `pnpm test` — all passing
 
@@ -87,7 +87,7 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 | Phase | Status | Items Complete |
 |-------|--------|----------------|
 | Phase 1 — Critical Stabilization | ✅ Complete | 18/18 |
-| Phase 2 — OpenRouter AI Migration | ✅ Complete | 4/5 |
+| Phase 2 — OpenRouter AI Migration | 🟡 In progress | 4/5 |
 | Phase 3 — Image Storage (Uploadthing) | ✅ Complete | 9/9 |
 | Phase 4 — UI & Feature Completion | ⬜ Not started | 0/6 |
 | Phase 5 — Security, Testing, Deploy | ⬜ Not started | 0/8 |

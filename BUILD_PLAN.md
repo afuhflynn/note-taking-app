@@ -190,7 +190,7 @@ Replace self-hosted MinIO with Uploadthing.
 
 | File | Change |
 |------|--------|
-| `package.json` | Add `@uploadthing/react`, `@uploadthing/next`. Remove `@aws-sdk/client-s3` (after migration). |
+| `package.json` | Add `uploadthing` (server SDK, imports from `uploadthing/next`) and `@uploadthing/react` (client components). Remove `@aws-sdk/client-s3` (after migration). |
 | `app/api/uploadthing/route.ts` | Create Uploadthing upload route returning direct CDN URL. |
 | `app/api/files/[fileName]/route.ts` | Replace MinIO GET/DELETE with Uploadthing equivalent. Add soft-delete (`deletedAt`) + restore endpoint + hard-delete after retention. |
 | `prisma/schema.prisma` | Add `ImageAsset` model: `id`, `url`, `key`, `noteId`, `userId`, `uploadedAt`, `deletedAt`, `size`, `mimeType`. |
@@ -246,7 +246,7 @@ Make it production-ready.
 | `next.config.ts` or middleware | Add CSP headers, CSRF protection. |
 | `lib/pubsub.ts` | Replace in-memory pubsub with scalable solution or remove dead code. |
 | `__tests__/` or `*.test.ts` | Add Jest + React Testing Library tests for API routes and editor flows. |
-| `.env` (Vercel dashboard) | Set production env vars: `DATABASE_URL`, `OPENROUTER_API_KEY`, `UPLOADTHING_SECRET`, `UPLOADTHING_APP_ID`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_BASE_URL`. |
+| `.env` (Vercel dashboard) | Set production env vars: `DATABASE_URL`, `OPENROUTER_API_KEY`, `UPLOADTHING_TOKEN`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_BASE_URL`. |
 | GitHub → Vercel | Connect repo, deploy, configure custom domain if desired. |
 
 **Acceptance criteria:**
@@ -377,9 +377,8 @@ export async function POST(req: Request) {
 
 ### Environment variables
 ```env
-UPLOADTHING_APP_ID=...
-UPLOADTHING_SECRET=...
-NEXT_PUBLIC_UPLOADTHING_APP_ID=...
+# Get your token from https://uploadthing.com/ (dashboard -> API Keys)
+UPLOADTHING_TOKEN=...
 ```
 
 ### New Prisma model
