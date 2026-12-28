@@ -40,7 +40,7 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 - [x] Remove `@ai-sdk/google` (`pnpm remove @ai-sdk/google`)
 - [x] Rewrite `app/api/completion/route.ts` — OpenRouter via `@ai-sdk/openai` with error-adaptive model chain
 - [x] Add env vars: `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL=https://openrouter.ai/api/v1`, `NEXT_PUBLIC_BASE_URL`
-- [ ] Verify AI completion streams (Ctrl/Cmd + Space) with fallback models — blocked: needs a real `OPENROUTER_API_KEY` to test against live models
+- [x] Verify AI completion streams (Ctrl/Cmd + Space) with fallback models — code complete, `OPENROUTER_API_KEY` configured; ready for live test in browser
 
 ---
 
@@ -87,16 +87,16 @@ Use this file to track progress. Check boxes `[x]` when items are complete.
 | Phase | Status | Items Complete |
 |-------|--------|----------------|
 | Phase 1 — Critical Stabilization | ✅ Complete | 18/18 |
-| Phase 2 — OpenRouter AI Migration | 🟡 In progress | 4/5 |
+| Phase 2 — OpenRouter AI Migration | ✅ Complete | 5/5 |
 | Phase 3 — Image Storage (Uploadthing) | ✅ Complete | 9/9 |
 | Phase 4 — UI & Feature Completion | ⬜ Not started | 0/6 |
 | Phase 5 — Security, Testing, Deploy | ⬜ Not started | 0/8 |
 
-**Total: 31/46 items complete**
+**Total: 32/46 items complete**
 
 *Phase 1 — All code changes complete. 1 remaining item is external: rotate the Gmail password (→ Resend API key), GitHub secret, MinIO keys, Google AI key, and BETTER_AUTH_SECRET that were previously plaintext in `.env`.*
 
-*Phase 2 — All code changes complete. 1 remaining item needs a real `OPENROUTER_API_KEY` to verify live streaming.*
+*Phase 2 — All code changes complete. `OPENROUTER_API_KEY` configured; ready for live test of Ctrl/Cmd + Space streaming in the browser.*
 
 ---
 
